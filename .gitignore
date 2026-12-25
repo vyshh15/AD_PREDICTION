@@ -1,0 +1,34 @@
+# Python environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ADNI participant data
+data/raw/
+data/processed/
+
+# Model files
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+*.keras
+
+# Participant-level experiment outputs
+results/**/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
