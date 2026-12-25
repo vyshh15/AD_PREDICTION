@@ -1,5 +1,4 @@
 from pathlib import Path
-import numpy as np
 import pandas as pd
 
 from sklearn.compose import ColumnTransformer
@@ -51,8 +50,7 @@ for fold, (train_idx, test_idx) in enumerate(cv.split(X, y), start=1):
     model = Pipeline([
         ("preprocessing", preprocessor),
         ("classifier", LogisticRegression(
-            alpha=100,
-            l1_ratio=0.0,
+            C=1.0,
             solver="lbfgs",
             class_weight="balanced",
             max_iter=5000,

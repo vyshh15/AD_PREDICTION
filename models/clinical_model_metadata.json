@@ -1,0 +1,98 @@
+{
+  "feature_names": [
+    "ABETA",
+    "TAU",
+    "PTAU",
+    "PTEDUCAT",
+    "APOE_GENOTYPE",
+    "PTGENDER"
+  ],
+  "feature_group": "clinical_values",
+  "model_name": "LogisticRegression",
+  "input_type": "clinical_values",
+  "feature_schema": {
+    "ABETA": "numeric",
+    "TAU": "numeric",
+    "PTAU": "numeric",
+    "PTEDUCAT": "numeric",
+    "APOE_GENOTYPE": "categorical",
+    "PTGENDER": "categorical"
+  },
+  "input_constraints": {
+    "ABETA": {
+      "type": "numeric",
+      "min": 50.7,
+      "max": 374.0,
+      "unit": "pg/mL"
+    },
+    "TAU": {
+      "type": "numeric",
+      "min": 17.7,
+      "max": 327.0,
+      "unit": "pg/mL"
+    },
+    "PTAU": {
+      "type": "numeric",
+      "min": 9.4,
+      "max": 173.0,
+      "unit": "pg/mL"
+    },
+    "PTEDUCAT": {
+      "type": "numeric",
+      "min": 6.0,
+      "max": 20.0,
+      "unit": "years"
+    },
+    "APOE_GENOTYPE": {
+      "type": "categorical",
+      "options": [
+        "2/2",
+        "2/3",
+        "2/4",
+        "3/3",
+        "3/4",
+        "4/4"
+      ]
+    },
+    "PTGENDER": {
+      "type": "categorical",
+      "options": [
+        "Female",
+        "Male"
+      ]
+    }
+  },
+  "selection_criterion": "Highest mean ROC-AUC, then balanced accuracy",
+  "validation": {
+    "n_splits": 5,
+    "n_repeats": 10,
+    "participant_count": 872,
+    "class_counts": {
+      "0": 595,
+      "1": 277
+    }
+  },
+  "created_at": "2026-12-25T17:41:56.815696+00:00",
+  "metrics": {
+    "feature_group": "clinical_values",
+    "model": "LogisticRegression",
+    "roc_auc_mean": 0.7396784622940085,
+    "roc_auc_std": 0.041560573221208215,
+    "accuracy_mean": 0.688183908045977,
+    "accuracy_std": 0.034209574027772485,
+    "balanced_accuracy_mean": 0.6922801757066464,
+    "balanced_accuracy_std": 0.03815909822449683,
+    "sensitivity_mean": 0.7035519480519479,
+    "sensitivity_std": 0.06333009953369619,
+    "specificity_mean": 0.6810084033613444,
+    "specificity_std": 0.03863830866187049,
+    "precision_mean": 0.5073178462395561,
+    "precision_std": 0.03799658665914522,
+    "recall_mean": 0.7035519480519479,
+    "recall_std": 0.06333009953369619,
+    "f1_score_mean": 0.5888025326497575,
+    "f1_score_std": 0.04356018761353289,
+    "brier_score_mean": 0.20613815716635808,
+    "brier_score_std": 0.013357021102923422
+  }
+}

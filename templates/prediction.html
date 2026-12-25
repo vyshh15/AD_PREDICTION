@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/prediction" aria-current="page">Patient Prediction</a>
+    <a href="/performance">Model Performance</a>
+  </nav>
+  <main>
+    <header class="page-heading">
+      <p class="eyebrow">Prediction methods</p>
+      <h1>Patient Prediction</h1>
+      <p>
+        Choose one of the two genuine prediction methods below.
+      </p>
+    </header>
+
+    <section class="prediction-method">
+      <p class="eyebrow">Method 1</p>
+      <h2>Clinical-only prediction</h2>
+      <p>Uses the six existing clinical values and the saved clinical model.</p>
+      {% if not clinical_model_available %}
+        <p class="message">Clinical prediction is unavailable.</p>
+        {% if clinical_model_error %}<p>{{ clinical_model_error }}</p>{% endif %}
+      {% else %}
+        <form id="prediction-form" class="prediction-form">
+          <div class="field-grid">
+            {% for feature in schema %}
+              <div class="field">
+                <label for="{{ feature.name }}">{{ feature.label }}</label>
+                {% if feature.type == "categorical" %}
+                  <select id="{{ feature.name }}" name="{{ feature.name }}" required>
+                    <option value="">Select an option</option>
+                    {% for option in feature.options %}
+                      <option value="{{ option }}">{{ option }}</option>
+                    {% endfor %}
+                  </select>
+                {% else %}
+                  <input
+                    id="{{ feature.name }}"
+                    name="{{ feature.name }}"
+                    type="number"
+                    min="{{ feature.min }}"
+                    max="{{ feature.max }}"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                  >
+                {% endif %}
+                {% if feature.unit %}
+                  <span class="field-help">
+                    {{ feature.unit }} · {{ feature.min }}–{{ feature.max }}
+                  </span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <button id="predict-button" class="button primary-button" type="submit">
+            Predict 24-Month Progression
+          </button>
+        </form>
+
+        <div id="prediction-error" class="form-message" role="alert" aria-live="polite"></div>
+        <section id="prediction-result" class="result-card" aria-live="polite" hidden>
+          <p class="eyebrow">Prediction result</p>
+          <h2 id="prediction-outcome"></h2>
+          <div class="probability-grid">
+            <div>
+              <span>Progression probability</span>
+              <strong id="progression-probability"></strong>
+            </div>
+            <div>
+              <span>No-progression probability</span>
+              <strong id="non-progression-probability"></strong>
+            </div>
+          </div>
+        </section>
+      {% endif %}
+    </section>
+
+    <section class="prediction-method">
+      <p class="eyebrow">Method 2</p>
+      <h2>MRI image prediction</h2>
+      <p>
+        Upload a genuine MRI image for image-based prediction.
+      </p>
+      <p>
+        Image prediction is unavailable because this project does not contain
+        a genuine trained MRI image model and verified preprocessing pipeline.
+      </p>
+
+      {% if mri_image_model_error %}<p class="message">{{ mri_image_model_error }}</p>{% endif %}
+
+      <form id="mri-form" class="prediction-form">
+        <div class="field">
+          <label for="mri-image">MRI image file</label>
+          <input
+            id="mri-image"
+            name="mri_image"
+            type="file"
+            accept=".png,.jpg,.jpeg,.tif,.tiff,.dcm,.nii,.nii.gz"
+            required
+          >
+          <span class="field-help">
+            PNG, JPEG, TIFF, DICOM or NIfTI. Maximum size: 10 MB.
+          </span>
+        </div>
+        <button id="mri-predict-button" class="button primary-button" type="submit">
+          Validate MRI Image
+        </button>
+      </form>
+      <div id="mri-error" class="form-message" role="alert" aria-live="polite"></div>
+    </section>
+
+    <p class="warning">{{ warning }}</p>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

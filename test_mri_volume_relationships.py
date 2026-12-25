@@ -1,11 +1,18 @@
 import pandas as pd
 import numpy as np
 from pathlib import Path
+import pytest
 
 path = Path(
     "data/processed/mci_progression/"
     "MCI_24month_multimodal_features.csv"
 )
+
+if not path.exists():
+    pytest.skip(
+        f"Missing genuine ADNI feature dataset: {path}",
+        allow_module_level=True,
+    )
 
 df = pd.read_csv(path)
 

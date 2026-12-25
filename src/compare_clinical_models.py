@@ -46,8 +46,7 @@ preprocessor = ColumnTransformer([
 
 models = {
     "Clinical_Logistic_Regression": LogisticRegression(
-        alpha=100,
-        l1_ratio=0.0,
+        C=1.0,
         solver="lbfgs",
         class_weight="balanced",
         max_iter=5000,

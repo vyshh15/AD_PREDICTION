@@ -1,6 +1,5 @@
 import pandas as pd
 import pyreadr
-from pathlib import Path
 
 cohort = pd.read_csv(
     "data/processed/mci_progression/"

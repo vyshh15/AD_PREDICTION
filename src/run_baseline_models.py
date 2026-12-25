@@ -140,8 +140,7 @@ def make_logistic_pipeline(features):
     return Pipeline([
         ("preprocessing", make_preprocessor(features)),
         ("model", LogisticRegression(
-            alpha=100,
-            l1_ratio=0.0,
+            C=1.0,
             solver="lbfgs",
             class_weight="balanced",
             max_iter=5000,
