@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCI 24-Month Progression Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/prediction">Patient Prediction</a>
+    <a href="/performance">Model Performance</a>
+  </nav>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Experimental research application</p>
+      <h1>MCI 24-Month Progression Prediction</h1>
+      <p class="lead">
+        Estimate 24-month progression among eligible participants with mild
+        cognitive impairment (MCI) using six clinical values.
+      </p>
+      <p>
+        This application predicts progression risk. It does not diagnose
+        Alzheimer's disease and has not been externally validated.
+      </p>
+      <div class="button-row">
+        {% if clinical_model_available %}
+          <a class="button primary-button" href="/prediction">Start Prediction</a>
+        {% else %}
+          <button class="button primary-button" type="button" disabled>
+            Prediction Unavailable
+          </button>
+        {% endif %}
+        <a class="button secondary-button" href="/performance">
+          View Model Performance
+        </a>
+      </div>
+      {% if clinical_model_error %}
+        <p class="message">{{ clinical_model_error }}</p>
+      {% endif %}
+      {% if mri_image_model_error %}
+        <p class="message">{{ mri_image_model_error }}</p>
+      {% endif %}
+    </section>
+
+    <section class="method-grid">
+      <article class="method-card">
+        <h2>Clinical-only prediction</h2>
+        <p>Uses six clinical and demographic values.</p>
+        <p class="availability">
+          {{ "Available" if clinical_model_available else "Unavailable" }}
+        </p>
+      </article>
+      <article class="method-card">
+        <h2>MRI image prediction</h2>
+        <p>
+          Upload a genuine MRI image for image-based prediction.
+        </p>
+        <p class="availability">
+          {{ "Available" if mri_image_model_available else "Unavailable" }}
+        </p>
+      </article>
+    </section>
+
+    <section class="research-note">
+      <h2>Research use only</h2>
+      <p>
+        The result is an exploratory research estimate and is not a medical
+        diagnosis or a substitute for professional clinical assessment.
+      </p>
+    </section>
+    <p class="warning">{{ warning }}</p>
+  </main>
+</body>
+</html>

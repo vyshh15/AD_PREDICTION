@@ -1,21 +1,26 @@
-import pandas as pd
-import os
+"""Audit available ADNI inputs and report exact missing sources."""
 
-# --------------------------------------------------
-# Project paths
-# --------------------------------------------------
+from adni_pipeline import PREMERGED_PATH, audit_sources, load_adni_dataset
 
-RAW_DIR = "../data/raw"
 
-print("=" * 60)
-print("ADNI ALZHEIMER'S PROJECT - DATA AUDIT")
-print("=" * 60)
+def main() -> None:
+    print("=" * 60)
+    print("ADNI ALZHEIMER'S PROJECT - DATA AUDIT")
+    print("=" * 60)
+    if PREMERGED_PATH.exists():
+        frame = load_adni_dataset(PREMERGED_PATH)
+        print(f"Premerged source: {PREMERGED_PATH}")
+        print(f"Rows: {len(frame)}")
+        print(f"Participants: {frame['RID'].nunique()}")
+        return
 
-# --------------------------------------------------
-# Check files
-# --------------------------------------------------
+    missing = audit_sources()
+    print("No premerged ADNI dataset was found.")
+    print("Expected raw source patterns:")
+    for path in missing:
+        print(path)
+    print("Raw ADNI data is required before training.")
 
-print("\nFiles available in data/raw:\n")
 
-for file in sorted(os.listdir(RAW_DIR)):
-    print(file)
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,6 @@
 from pathlib import Path
 import warnings
 
-import numpy as np
 import pandas as pd
 import sklearn
 
@@ -93,8 +92,7 @@ def make_model(k=None):
     return Pipeline([
         ("features", features),
         ("classifier", LogisticRegression(
-            alpha=100,
-            l1_ratio=0.0,
+            C=1.0,
             solver="lbfgs",
             class_weight="balanced",
             max_iter=5000,

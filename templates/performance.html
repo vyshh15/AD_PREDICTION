@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Performance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/prediction">Patient Prediction</a>
+    <a href="/performance" aria-current="page">Model Performance</a>
+  </nav>
+  <main>
+    <header class="page-heading">
+      <p class="eyebrow">Reported evaluation results</p>
+      <h1>Model Performance</h1>
+      <p>
+        These values summarize the model evaluation. They are not guaranteed
+        individual prediction accuracy.
+      </p>
+    </header>
+
+    {% if evaluation_available %}
+      <div class="metric-grid">
+        <article class="metric-card">
+          <h2>Clinical model</h2>
+          <dl>
+            <div>
+              <dt>ROC-AUC</dt>
+              <dd>{{ "%.3f"|format(clinical_metrics.roc_auc) }}</dd>
+            </div>
+            <div>
+              <dt>Balanced accuracy</dt>
+              <dd>{{ "%.3f"|format(clinical_metrics.balanced_accuracy) }}</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="metric-card">
+          <h2>Tabular multimodal model</h2>
+          <dl>
+            <div>
+              <dt>ROC-AUC</dt>
+              <dd>{{ "%.3f"|format(multimodal_metrics.roc_auc) }}</dd>
+            </div>
+            <div>
+              <dt>Balanced accuracy</dt>
+              <dd>{{ "%.3f"|format(multimodal_metrics.balanced_accuracy) }}</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    {% else %}
+      <p class="message">
+        Evaluation results are unavailable. Missing or unreadable file:
+        <code>{{ missing_evaluation_files|join(", ") }}</code>
+      </p>
+    {% endif %}
+
+    <p class="warning">{{ warning }}</p>
+  </main>
+</body>
+</html>
